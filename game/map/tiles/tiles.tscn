@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://d2ivo7fvos4pp"]
+
+[ext_resource type="PackedScene" uid="uid://dmkpfpocl5wlm" path="res://map/tiles/Grass.glb" id="1_ti7uj"]
+[ext_resource type="PackedScene" uid="uid://cut8dh3r03wo5" path="res://map/tiles/Dirt_Wall.glb" id="2_ti7uj"]
+
+[node name="Node3D" type="Node3D" unique_id=294775022]
+
+[node name="Grass" parent="." unique_id=1258204235 instance=ExtResource("1_ti7uj")]
+
+[node name="Dirt_Wall" parent="." unique_id=439100236 instance=ExtResource("2_ti7uj")]

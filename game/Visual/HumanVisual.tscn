@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cauovjhgtcpcx"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_36ixg"]
+
+[node name="HumanVisual" type="Node3D" unique_id=1587082891]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1936741783]
+mesh = SubResource("CapsuleMesh_36ixg")
