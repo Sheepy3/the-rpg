@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://cpsc8k8hdbqcj"]
+
+[ext_resource type="Script" path="res://Networking/lobby/lobby.gd" id="1_lobby"]
+[ext_resource type="Script" path="res://Networking/multiplayer_client.gd" id="2_client"]
+
+[node name="Lobby" type="Control" unique_id=1915226933]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lobby")
+
+[node name="Client" type="Node" parent="." unique_id=350463412]
+script = ExtResource("2_client")
+
+[node name="ConnectionTimeout" type="Timer" parent="." unique_id=699144235]
+wait_time = 20.0
+one_shot = true
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1292094692]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Form" type="VBoxContainer" parent="Center" unique_id=2080204219]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+
+[node name="ServerLabel" type="Label" parent="Center/Form" unique_id=1315781578]
+layout_mode = 2
+text = "Signaling server"
+
+[node name="Address" type="LineEdit" parent="Center/Form" unique_id=765822690]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ws://173.73.200.194:8911"
+
+[node name="RoomLabel" type="Label" parent="Center/Form" unique_id=2003346955]
+layout_mode = 2
+text = "Room code"
+
+[node name="Room" type="LineEdit" parent="Center/Form" unique_id=824483835]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Leave blank to create a lobby"
+
+[node name="Actions" type="HBoxContainer" parent="Center/Form" unique_id=1631597004]
+layout_mode = 2
+
+[node name="JoinButton" type="Button" parent="Center/Form/Actions" unique_id=2101295964]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Create Lobby"
+
+[node name="LeaveButton" type="Button" parent="Center/Form/Actions" unique_id=856696835]
+unique_name_in_owner = true
+layout_mode = 2
+disabled = true
+text = "Leave"
+
+[node name="Status" type="Label" parent="Center/Form" unique_id=1559578665]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="PlayerList" type="VBoxContainer" parent="Center/Form" unique_id=159974287]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ColorSelect" type="OptionButton" parent="Center/Form" unique_id=604487111]
+unique_name_in_owner = true
+layout_mode = 2
+disabled = true
+
+[node name="StartButton" type="Button" parent="Center/Form" unique_id=586480205]
+unique_name_in_owner = true
+layout_mode = 2
+disabled = true
+text = "Start Game"
+
+[connection signal="timeout" from="ConnectionTimeout" to="." method="_on_connection_timeout"]
+[connection signal="text_changed" from="Center/Form/Room" to="." method="_on_room_text_changed"]
+[connection signal="pressed" from="Center/Form/Actions/JoinButton" to="." method="_on_join_button_pressed"]
+[connection signal="pressed" from="Center/Form/Actions/LeaveButton" to="." method="_on_leave_button_pressed"]
+[connection signal="item_selected" from="Center/Form/ColorSelect" to="." method="_on_color_selected"]
+[connection signal="pressed" from="Center/Form/StartButton" to="." method="_on_start_button_pressed"]
