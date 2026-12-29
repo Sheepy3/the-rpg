@@ -10,18 +10,6 @@ func _ready() -> void:
 		"name": {"data_type": "text"} 
 	}
 	Mastertable.create_table("Entities",entity_table)
-	populate_with_data()
-
-# Temporary function for testing purposes
-func populate_with_data() -> void:
-	var x:int = 0
-	for i:int in range(0,9):
-		var fake_data: Dictionary = {
-			"UUID": Create_unique_ID(),
-			"Name":"Dracula #"+str(x)
-		}
-		x += 1
-		Mastertable.insert_row("Entities",fake_data)
 
 func Create_unique_ID() -> String: 
 	var hex_values:Array = [0,1,2,3,4,5,6,7,8,9,"a","b","c","d","e","f"]
