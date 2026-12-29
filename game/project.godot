@@ -15,6 +15,10 @@ run/main_scene="res://Networking/lobby/lobby.tscn"
 config/features=PackedStringArray("4.8", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+SqController="*uid://dh2kyx1poq2f2"
+
 [debug]
 
 gdscript/warnings/untyped_declaration=2

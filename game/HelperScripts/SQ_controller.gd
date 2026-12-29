@@ -62,3 +62,19 @@ func Create_map_table() -> void:
 		"z": {"data_type": "int", "primary_key": true, "not_null": true},
 		"room_ID": {"data_type": "text"},
    	}
+	Test_map.create_table("Floor",Floor_Table)
+	Test_map.create_table("Wall",Wall_Table)
+	Test_map.create_table("Room",Room_Table)
+	Test_map.close_db()
+
+
+func Query_Floor_Data() -> Array[MapTile]:
+	var tiles: Array[MapTile] = []
+	var Query_Engine:SQLite = SQLite.new()
+	Query_Engine.path = "res://Databases/Test_map.db"
+	Query_Engine.open_db()
+	Query_Engine.query("SELECT x, y, z, tile_ID, orientation FROM Floor")
+	for row: Dictionary in Query_Engine.query_result:
+		var cell := Vector3i(row["x"], row["y"], row["z"])
+		tiles.append(MapTile.new(cell, int(row["tile_ID"]), row["orientation"]))
+	return tiles
