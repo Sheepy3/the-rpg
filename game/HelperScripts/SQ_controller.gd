@@ -36,3 +36,29 @@ func Create_unique_ID() -> String:
 		else:
 			random_hex_string +=str(hex_values[randi_range(0,15)])
 	return random_hex_string
+
+
+func Create_map_table() -> void:
+	var Test_map:SQLite = SQLite.new()
+	Test_map.path = "res://Databases/Test_map.db"
+	Test_map.open_db()
+	var Floor_Table: Dictionary = {
+		"x": {"data_type": "int", "primary_key": true, "not_null": true},
+		"y": {"data_type": "int", "primary_key": true, "not_null": true},
+		"z": {"data_type": "int", "primary_key": true, "not_null": true},
+		"tile_ID": {"data_type": "text"},
+		"orientation": {"data_type": "int", "not_null": true},
+	}
+	var Wall_Table: Dictionary = {
+		"x": {"data_type": "int", "primary_key": true, "not_null": true},
+		"y": {"data_type": "int", "primary_key": true, "not_null": true},
+		"z": {"data_type": "int", "primary_key": true, "not_null": true},
+		"tile_ID": {"data_type": "text"},
+		"orientation": {"data_type": "int", "not_null": true},
+	}
+	var Room_Table: Dictionary = {
+		"x": {"data_type": "int", "primary_key": true, "not_null": true},
+		"y": {"data_type": "int", "primary_key": true, "not_null": true},
+		"z": {"data_type": "int", "primary_key": true, "not_null": true},
+		"room_ID": {"data_type": "text"},
+   	}
