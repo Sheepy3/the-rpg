@@ -77,4 +77,17 @@ func Query_Floor_Data() -> Array[MapTile]:
 	for row: Dictionary in Query_Engine.query_result:
 		var cell := Vector3i(row["x"], row["y"], row["z"])
 		tiles.append(MapTile.new(cell, int(row["tile_ID"]), row["orientation"]))
+	Query_Engine.close_db()
+	return tiles
+	
+func Query_Wall_Data() -> Array[MapTile]:
+	var tiles: Array[MapTile] = []
+	var Query_Engine:SQLite = SQLite.new()
+	Query_Engine.path = "res://Databases/Test_map.db"
+	Query_Engine.open_db()
+	Query_Engine.query("SELECT x, y, z, tile_ID, orientation FROM Wall")
+	for row: Dictionary in Query_Engine.query_result:
+		var cell := Vector3i(row["x"], row["y"], row["z"])
+		tiles.append(MapTile.new(cell, int(row["tile_ID"]), row["orientation"]))
+	Query_Engine.close_db()
 	return tiles
