@@ -34,17 +34,13 @@ func stop() -> void:
 func _create_peer(id: int) -> WebRTCPeerConnection:
 	var peer: WebRTCPeerConnection = WebRTCPeerConnection.new()
 	# Use a public STUN server for moderate NAT traversal.
-	# Note that STUN cannot punch through strict NATs (such as most mobile connections),
-	# in which case TURN is required. TURN generally does not have public servers available,
-	# as it requires much greater resources to host (all traffic goes through
-	# the TURN server, instead of only performing the initial connection).
 	peer.initialize({
 		"iceServers": [ { "urls": ["stun:stun.l.google.com:19302"] } ]
 	})
 	peer.session_description_created.connect(_offer_created.bind(id))
 	peer.ice_candidate_created.connect(_new_ice_candidate.bind(id))
 	rtc_mp.add_peer(peer, id)
-	if id < rtc_mp.get_unique_id():  # So lobby creator never creates offers.
+	if id < rtc_mp.get_unique_id():
 		peer.create_offer()
 	return peer
 
@@ -84,7 +80,7 @@ func _lobby_sealed() -> void:
 func _disconnected() -> void:
 	print("Disconnected: %d: %s" % [code, reason])
 	if not sealed:
-		stop() # Unexpected disconnect
+		stop() #Unexpected
 
 
 func _peer_connected(id: int) -> void:
