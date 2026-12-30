@@ -8,15 +8,20 @@ extends Node3D
 
 
 func _ready() -> void:
+	EntityManager.Entity_spawned.connect(Add_spawned_entity)
+	InputHandler.camera = $Camera3D
+	InputHandler.mouse_moved.connect(_get_selected_node)
 	var floor_data:Array[MapTile] = SqController.Query_Floor_Data()
 	for tile in floor_data:
 		floor_grid.set_cell_item(tile.cell, tile.item_id, tile.orientation)
 	var wall_data:Array[MapTile] = SqController.Query_Wall_Data()
 	for tile in wall_data:
 		wall_grid.set_cell_item(tile.cell, tile.item_id, tile.orientation)
-	InputHandler.camera = $Camera3D
-	InputHandler.mouse_moved.connect(_get_selected_node)
 
+func Add_spawned_entity(Entity:Resource) -> void:
+	var The_entity:Node = Entity.visual.instantiate()
+	add_child(The_entity)
+	The_entity.global_position = floor_grid.to_global(floor_grid.map_to_local(Entity.position))
 
 func _get_selected_node(hit_position: Vector3, collider: Node3D, body_rid: RID, shape_index: int) -> void:
 	if collider == floor_grid:

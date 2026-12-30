@@ -33,4 +33,10 @@ directional_shadow_mode = 0
 directional_shadow_split_1 = 0.01
 directional_shadow_max_distance = 30.0
 
+[node name="UI" type="CanvasLayer" parent="." unique_id=292327551]
+
+[node name="Spawn_Entity_Button" type="Button" parent="UI" unique_id=278905053]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Spawn Entity"
 [node name="Tile_Selection" parent="." unique_id=104554171 instance=ExtResource("3_7pi8u")]

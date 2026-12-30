@@ -5,4 +5,5 @@ extends Resource
 @export var display_name: String
 @export var visual: PackedScene
 
+@export var position: Vector3i
 @export var health_components: Array
