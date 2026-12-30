@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://btik1ab5fv226"]
 
-[ext_resource type="MeshLibrary" uid="uid://0yxrc1uh73go" path="res://map/tiles.meshlib" id="1_82ug7"]
+[ext_resource type="MeshLibrary" uid="uid://bww40fl6eyr7j" path="res://map/tiles.meshlib" id="1_82ug7"]
 [ext_resource type="Script" uid="uid://dmn8re8yyjw2p" path="res://map/map.gd" id="1_l804v"]
 [ext_resource type="PackedScene" uid="uid://b4ecftfho8gwy" path="res://map/Tile_Selection.tscn" id="3_7pi8u"]
 

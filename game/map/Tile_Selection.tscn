@@ -29,6 +29,7 @@ shader_parameter/size = Vector2(1, 2)
 material = SubResource("ShaderMaterial_2l2k1")
 size = Vector2(2, 4)
 subdivide_depth = 4
+center_offset = Vector3(0, 0.01, 0)
 
 [node name="Tile_Selection" type="Node3D" unique_id=104554171]
 
@@ -36,6 +37,5 @@ subdivide_depth = 4
 mesh = SubResource("PlaneMesh_q7smk")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1155954579]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
-visible = false
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 2, 0)
 mesh = SubResource("PlaneMesh_af3e4")

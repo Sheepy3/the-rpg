@@ -1,8 +1,11 @@
-[gd_scene format=3 uid="uid://d2ivo7fvos4pp"]
+[gd_scene format=4 uid="uid://d2ivo7fvos4pp"]
 
 [ext_resource type="PackedScene" uid="uid://dmkpfpocl5wlm" path="res://map/tiles/Grass.glb" id="1_ti7uj"]
 [ext_resource type="PackedScene" uid="uid://cut8dh3r03wo5" path="res://map/tiles/Dirt_Wall.glb" id="2_ti7uj"]
 [ext_resource type="Shader" uid="uid://c6083q70fycjb" path="res://Visual/Shaders/OutlineShader.gdshader" id="2_xjr3w"]
+[ext_resource type="Texture2D" uid="uid://ba8p8jdpsl3x0" path="res://map/tiles/Dirt_Wall_TexturesCom_Ground_Mud_2x2_1K_albedo.png" id="4_4xfs8"]
+[ext_resource type="Texture2D" uid="uid://chf1n4q0fbac1" path="res://map/tiles/Dirt_Wall_TexturesCom_Ground_Mud_2x2_1K_roughness.png" id="5_5d5rs"]
+[ext_resource type="Texture2D" uid="uid://b8may3basnik8" path="res://map/tiles/Dirt_Wall_TexturesCom_Ground_Mud_2x2_1K_normal.png" id="6_fn6dq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hxvxb"]
 render_priority = 0
@@ -14,7 +17,51 @@ shader_parameter/size = 1.05
 size = Vector3(2, 0.1, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7pi8u"]
-size = Vector3(2, 4, 0.1)
+size = Vector3(2, 4, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e3vp2"]
+resource_name = "Dirt"
+cull_mode = 2
+albedo_texture = ExtResource("4_4xfs8")
+metallic_texture = ExtResource("5_5d5rs")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("5_5d5rs")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("6_fn6dq")
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ky305"]
+_surfaces = [{
+"aabb": AABB(-1, -1, -4.371139e-08, 2, 4, 1e-05),
+"format": 34359742465,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "Dirt",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AACAvwAAgL8uvTuzAACAPwAAQEAuvTszAACAPwAAgL8uvTuzAACAvwAAQEAuvTsz")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_secxl"]
+resource_name = "Dirt_Wall_Plane_001"
+_surfaces = [{
+"aabb": AABB(-1, -1, -4.371139e-08, 2, 4, 1e-05),
+"attribute_data": PackedByteArray("+f//Plz7fz+MO5Q4AECUOIw7lDhc+38/+f//PgBAlDg="),
+"format": 34359742487,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_e3vp2"),
+"name": "Dirt",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AACAvwAAgL8uvTuzAACAPwAAQEAuvTszAACAPwAAgL8uvTuzAACAvwAAQEAuvTsz/3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z8=")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_ky305")
 
 [node name="Node3D" type="Node3D" unique_id=294775022]
 
@@ -29,13 +76,25 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Grass/Grass/StaticBody3D" unique_id=253632869]
 shape = SubResource("BoxShape3D_l804v")
 
-[node name="Dirt_Wall" parent="." unique_id=439100236 instance=ExtResource("2_ti7uj")]
+[node name="Dirt_Wall_Forward" parent="." unique_id=439100236 instance=ExtResource("2_ti7uj")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Dirt_Wall/DirtWall" parent_id_path=PackedInt32Array(439100236, 1558832615) index="0" unique_id=618046821]
+[node name="StaticBody3D" type="StaticBody3D" parent="Dirt_Wall_Forward/DirtWall" parent_id_path=PackedInt32Array(439100236, 1558832615) index="0" unique_id=618046821]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Dirt_Wall/DirtWall/StaticBody3D" unique_id=137632493]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dirt_Wall_Forward/DirtWall/StaticBody3D" unique_id=137632493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.025)
+shape = SubResource("BoxShape3D_7pi8u")
+
+[node name="Dirt_Wall_Backward" type="MeshInstance3D" parent="Dirt_Wall_Forward" unique_id=125816903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1)
+mesh = SubResource("ArrayMesh_secxl")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Dirt_Wall_Forward/Dirt_Wall_Backward" unique_id=858560514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dirt_Wall_Forward/Dirt_Wall_Backward/StaticBody3D" unique_id=221117191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.025)
 shape = SubResource("BoxShape3D_7pi8u")
 
 [editable path="Grass"]
-[editable path="Dirt_Wall"]
+[editable path="Dirt_Wall_Forward"]
