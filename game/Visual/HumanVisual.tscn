@@ -5,3 +5,4 @@
 [node name="HumanVisual" type="Node3D" unique_id=1587082891]
 
 [node name="prototype_human" parent="." unique_id=2145105068 instance=ExtResource("1_kmk1t")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
