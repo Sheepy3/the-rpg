@@ -37,6 +37,10 @@ window/stretch/aspect="expand"
 
 enabled=PackedStringArray("res://addons/godot-sqlite/plugin.cfg")
 
+[global_group]
+
+Test_buttons="This is a !!!TEMPORARY GROUP!!! for test buttons"
+
 [gui]
 
 common/auto_focus_strategy=1
