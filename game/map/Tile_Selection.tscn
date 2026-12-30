@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b4ecftfho8gwy"]
+
+[ext_resource type="Shader" uid="uid://bjitcuqjo5a7r" path="res://Dotted_Outline.gdshader" id="1_2l2k1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4xfs8"]
+render_priority = 0
+shader = ExtResource("1_2l2k1")
+shader_parameter/color = Color(1, 0, 0, 1)
+shader_parameter/border_width = 0.025
+shader_parameter/frequency = 8.0
+shader_parameter/phase_speed = 1.0
+shader_parameter/size = Vector2(1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_q7smk"]
+material = SubResource("ShaderMaterial_4xfs8")
+subdivide_depth = 4
+center_offset = Vector3(0, 0.01, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2l2k1"]
+render_priority = 0
+shader = ExtResource("1_2l2k1")
+shader_parameter/color = Color(1, 0, 0, 1)
+shader_parameter/border_width = 0.025
+shader_parameter/frequency = 8.0
+shader_parameter/phase_speed = 1.0
+shader_parameter/size = Vector2(1, 2)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_af3e4"]
+material = SubResource("ShaderMaterial_2l2k1")
+size = Vector2(2, 4)
+subdivide_depth = 4
+
+[node name="Tile_Selection" type="Node3D" unique_id=104554171]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1236619556]
+mesh = SubResource("PlaneMesh_q7smk")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1155954579]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+visible = false
+mesh = SubResource("PlaneMesh_af3e4")
