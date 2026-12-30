@@ -43,3 +43,5 @@ func _get_selected_node(hit_position: Vector3, collider: Node3D, hit_normal:Vect
 	tile_selection.global_transform = placement
 	floor_outline.visible = grid == floor_grid
 	wall_outline.visible = grid == wall_grid
+	print(cell, " | ", grid.get_cell_item(cell))
+	
