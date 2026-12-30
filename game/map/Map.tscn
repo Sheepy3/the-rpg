@@ -2,16 +2,20 @@
 
 [ext_resource type="MeshLibrary" uid="uid://0yxrc1uh73go" path="res://map/tiles.meshlib" id="1_82ug7"]
 [ext_resource type="Script" uid="uid://dmn8re8yyjw2p" path="res://map/map.gd" id="1_l804v"]
+[ext_resource type="PackedScene" uid="uid://b4ecftfho8gwy" path="res://map/Tile_Selection.tscn" id="3_7pi8u"]
 
 [node name="Map" type="Node3D" unique_id=1026414950]
 script = ExtResource("1_l804v")
 
 [node name="Floor" type="GridMap" parent="." unique_id=736022637]
 mesh_library = ExtResource("1_82ug7")
+cell_center_y = false
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
 [node name="Wall" type="GridMap" parent="." unique_id=517348019]
 mesh_library = ExtResource("1_82ug7")
+cell_size = Vector3(2, 4, 2)
+cell_center_y = false
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1088434867]
 transform = Transform3D(-0.70710677, -0.3715646, 0.6016143, 0, 0.8508111, 0.5254717, -0.70710677, 0.3715646, -0.6016143, 11.094, 10.72, -9.755)
@@ -35,3 +39,4 @@ directional_shadow_max_distance = 30.0
 offset_right = 8.0
 offset_bottom = 8.0
 text = "Spawn Entity"
+[node name="Tile_Selection" parent="." unique_id=104554171 instance=ExtResource("3_7pi8u")]
