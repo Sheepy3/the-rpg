@@ -11,10 +11,10 @@ shader_parameter/color = Color(1, 0, 0, 1)
 shader_parameter/size = 1.05
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_l804v"]
-size = Vector3(2, 0.1, 2)
+size = Vector3(2, 0.005, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7pi8u"]
-size = Vector3(2, 4, 0.05)
+size = Vector3(2, 4, 0.005)
 
 [node name="Node3D" type="Node3D" unique_id=294775022]
 
@@ -27,6 +27,7 @@ material_overlay = SubResource("ShaderMaterial_hxvxb")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Grass/Grass/StaticBody3D" unique_id=253632869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 shape = SubResource("BoxShape3D_l804v")
 
 [node name="Dirt_Wall" parent="." unique_id=439100236 instance=ExtResource("2_ti7uj")]
@@ -35,7 +36,7 @@ shape = SubResource("BoxShape3D_l804v")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Dirt_Wall/DirtWall/StaticBody3D" unique_id=137632493]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.025)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.002)
 shape = SubResource("BoxShape3D_7pi8u")
 
 [editable path="Grass"]
