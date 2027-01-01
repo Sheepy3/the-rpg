@@ -4,19 +4,33 @@
 [ext_resource type="PackedScene" uid="uid://cut8dh3r03wo5" path="res://map/tiles/Dirt_Wall.glb" id="2_ti7uj"]
 [ext_resource type="Shader" uid="uid://c6083q70fycjb" path="res://Visual/Shaders/OutlineShader.gdshader" id="2_xjr3w"]
 
+[sub_resource type="ArrayMesh" id="ArrayMesh_xjr3w"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l804v"]
+size = Vector3(2, 0.005, 2)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hxvxb"]
 render_priority = 0
 shader = ExtResource("2_xjr3w")
 shader_parameter/color = Color(1, 0, 0, 1)
 shader_parameter/size = 1.05
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_l804v"]
-size = Vector3(2, 0.005, 2)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_7pi8u"]
 size = Vector3(2, 4, 0.005)
 
 [node name="Node3D" type="Node3D" unique_id=294775022]
+
+[node name="Empty" type="Node3D" parent="." unique_id=653101037]
+
+[node name="Empty" type="MeshInstance3D" parent="Empty" unique_id=828559668]
+mesh = SubResource("ArrayMesh_xjr3w")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Empty/Empty" unique_id=1975037551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Empty/Empty/StaticBody3D" unique_id=1930337571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("BoxShape3D_l804v")
 
 [node name="Grass" parent="." unique_id=1258204235 instance=ExtResource("1_ti7uj")]
 
