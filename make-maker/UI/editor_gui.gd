@@ -26,13 +26,13 @@ const BUTTON_ACTIONS: Dictionary[NodePath, StringName] = {
 @onready var tool_label: Label = $PanelContainer/VBoxContainer/Tool_Selected
 @onready var mode_label: Label = $PanelContainer/VBoxContainer/Mode_Selected
 @onready var map: Node3D = get_parent()
+var dialog_action: StringName
 
 
 func _ready() -> void:
 	file_dialog.access = FileDialog.ACCESS_FILESYSTEM
 	file_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
-	file_dialog.filters = PackedStringArray(["*.db, *.sqlite, *.sqlite3 ; SQLite databases"])
-	file_dialog.file_selected.connect(_load_map)
+	file_dialog.file_selected.connect(_file_selected)
 	log_container.minimum_size_changed.connect(_resize_debug_log)
 	get_viewport().size_changed.connect(_resize_debug_log)
 	_resize_debug_log()
@@ -62,7 +62,13 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func _request_command(action: StringName) -> void:
 	match action:
+		&"Load_Tileset":
+			dialog_action = action
+			file_dialog.filters = PackedStringArray(["*.meshlib ; Mesh libraries"])
+			file_dialog.popup_centered_ratio(0.7)
 		&"Load_Map":
+			dialog_action = action
+			file_dialog.filters = PackedStringArray(["*.db, *.sqlite, *.sqlite3 ; SQLite databases"])
 			file_dialog.popup_centered_ratio(0.7)
 		&"New_Map":
 			map.clear_map()
@@ -77,6 +83,18 @@ func _request_command(action: StringName) -> void:
 	new_log.text = "%s requested" % String(action).replace("_", " ")
 	%Log_Container.add_child(new_log)
 	command_requested.emit(action)
+
+
+func _file_selected(path: String) -> void:
+	if dialog_action == &"Load_Map":
+		_load_map(path)
+	elif dialog_action == &"Load_Tileset":
+		var new_log := Label.new()
+		if map.load_tileset(path):
+			new_log.text = "Loaded tileset: " + path.get_file()
+		else:
+			new_log.text = "Could not load tileset: " + path.get_file()
+		log_container.add_child(new_log)
 
 
 func _load_map(path: String) -> void:
