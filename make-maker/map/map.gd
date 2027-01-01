@@ -32,6 +32,44 @@ func clear_map() -> void:
 	map_path = ""
 
 
+func load_tileset(path: String) -> bool:
+	if not FileAccess.file_exists(path) or not DirAccess.dir_exists_absolute(path.get_base_dir().path_join("tiles")):
+		return false
+
+	# Supply the selected project's textures while Godot loads the library.
+	var textures: Dictionary = {}
+	for dependency: String in ResourceLoader.get_dependencies(path):
+		var resource_path := dependency.get_slice("::", dependency.get_slice_count("::") - 1)
+		var marker := resource_path.find("/tiles/")
+		if marker < 0:
+			return false
+		var image_path := path.get_base_dir().path_join("tiles").path_join(resource_path.substr(marker + 7))
+		var image := Image.new()
+		if image.load(image_path) != OK:
+			return false
+		if image.generate_mipmaps() != OK:
+			return false
+		textures[resource_path] = ImageTexture.create_from_image(image)
+
+	var previous: Dictionary = {}
+	for resource_path: String in textures:
+		if ResourceLoader.has_cached(resource_path):
+			previous[resource_path] = ResourceLoader.get_cached_ref(resource_path)
+		textures[resource_path].take_over_path(resource_path)
+
+	var library := ResourceLoader.load(path, "MeshLibrary", ResourceLoader.CACHE_MODE_IGNORE) as MeshLibrary
+	for resource_path: String in textures:
+		if previous.has(resource_path):
+			previous[resource_path].take_over_path(resource_path)
+		else:
+			textures[resource_path].resource_path = ""
+	if library == null:
+		return false
+	for grid: GridMap in [floor_grid, wall_grid_x, wall_grid_z]:
+		grid.mesh_library = library
+	return true
+
+
 func _on_map_clicked(hit_position: Vector3, hit_normal: Vector3, collider: Node3D) -> void:
 	if editor_gui.current_tool != "Erase":
 		return
