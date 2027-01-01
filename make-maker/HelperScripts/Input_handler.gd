@@ -3,15 +3,37 @@ var mouse_position: Vector2
 @export var camera:Camera3D
 var _raycast_pending: bool = false
 var _click_positions: Array[Vector2] = []
+var _dragging: bool = false
+var _last_drag_position: Vector2
 signal mouse_moved(position: Vector3, collider: Node3D)
 signal map_clicked(position: Vector3, normal: Vector3, collider: Node3D)
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+		_dragging = false
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_dragging = false
+
 
 func _unhandled_input(event:InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		mouse_position = event.position
 		_raycast_pending = true
+		if _dragging and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
+			var distance := _last_drag_position.distance_to(event.position)
+			if distance >= 8.0:
+				var steps := ceili(distance / 8.0)
+				for step in range(1, steps + 1):
+					_click_positions.append(_last_drag_position.lerp(event.position, float(step) / steps))
+				_last_drag_position = event.position
 
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		_dragging = true
+		_last_drag_position = event.position
 		_click_positions.append(event.position)
 
 
