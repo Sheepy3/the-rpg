@@ -28,16 +28,18 @@ func Add_spawned_entity(Entity:Resource) -> void:
 	add_child(The_entity)
 	The_entity.global_position = floor_grid.to_global(floor_grid.map_to_local(Entity.position))
 
-func _get_selected_node(hit_position: Vector3, collider: Node3D) -> void:
+func _get_selected_node(hit_position: Vector3, hit_normal: Vector3, collider: Node3D) -> void:
+	floor_outline.hide()
+	wall_outline.hide()
 	match collider:
 		floor_grid:
 			var cell := floor_grid.local_to_map(floor_grid.to_local(hit_position))
-			tile_selection.global_position = floor_grid.to_global(floor_grid.map_to_local(cell))
+			tile_selection.global_transform = Transform3D(Basis.IDENTITY, floor_grid.to_global(floor_grid.map_to_local(cell)))
 			floor_outline.show()
-			wall_outline.hide()
 		wall_grid_x, wall_grid_z:
 			var grid := collider as GridMap
-			var cell := grid.local_to_map(grid.to_local(hit_position))
+			# The collision face can sit just outside the cell that owns the wall.
+			var cell := grid.local_to_map(grid.to_local(hit_position - hit_normal * 0.001))
 			if grid.get_cell_item(cell) == GridMap.INVALID_CELL_ITEM:
 				return
 			tile_selection.global_transform = grid.global_transform * Transform3D(
@@ -45,5 +47,4 @@ func _get_selected_node(hit_position: Vector3, collider: Node3D) -> void:
 				grid.map_to_local(cell)
 			)
 			tile_selection.global_position += InputHandler.camera.global_basis.z * 0.01
-			floor_outline.hide()
 			wall_outline.show()

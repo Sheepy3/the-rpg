@@ -15,41 +15,57 @@ oversampling_override = 1.0
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=2053007357]
 layout_mode = 2
 
-[node name="Load_Tileset" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1158255762]
+[node name="Load" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1061979403]
+layout_mode = 2
+
+[node name="Load_Tileset" type="Button" parent="PanelContainer/VBoxContainer/Load" unique_id=1158255762]
 layout_mode = 2
 text = "Load Tileset [ctrl-O]"
 
-[node name="Save_Map" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1462903817]
-layout_mode = 2
-text = "Save Map [ctrl-S]"
-
-[node name="Load_Map" type="Button" parent="PanelContainer/VBoxContainer" unique_id=456313891]
+[node name="Load_Map" type="Button" parent="PanelContainer/VBoxContainer/Load" unique_id=456313891]
 layout_mode = 2
 text = "Load Map [ctrl-L]"
 
-[node name="New_Map" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1574347741]
+[node name="Save" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1717052034]
 layout_mode = 2
-text = "New Map [ctrl-N]"
 
-[node name="Cycle_Tile" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1997899912]
+[node name="Save_Map" type="Button" parent="PanelContainer/VBoxContainer/Save" unique_id=1462903817]
 layout_mode = 2
-text = "Cycle Tile [C]"
+text = "Save Map [ctrl-S]"
 
-[node name="Rotate_Tile" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1291208482]
+[node name="Save_As" type="Button" parent="PanelContainer/VBoxContainer/Save" unique_id=1523321072]
 layout_mode = 2
-text = "Rotate Tile [Q-E]"
+text = "Save As [ctrl-shift-S]"
 
-[node name="Draw" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1140027841]
+[node name="Controls" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=513237510]
+layout_mode = 2
+
+[node name="Cycle_Tile" type="Button" parent="PanelContainer/VBoxContainer/Controls" unique_id=1997899912]
+layout_mode = 2
+text = "Cycle [C]"
+
+[node name="Rotate_Tile" type="Button" parent="PanelContainer/VBoxContainer/Controls" unique_id=1291208482]
+layout_mode = 2
+text = "Rotate [Q-E]"
+
+[node name="Switch Layer" type="Button" parent="PanelContainer/VBoxContainer/Controls" unique_id=1933818729]
+layout_mode = 2
+text = "Cycle Layer [F]"
+
+[node name="Tools" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1488161197]
+layout_mode = 2
+
+[node name="Draw" type="Button" parent="PanelContainer/VBoxContainer/Tools" unique_id=1140027841]
 layout_mode = 2
 text = "Draw [T]"
 
-[node name="Erase" type="Button" parent="PanelContainer/VBoxContainer" unique_id=2062195949]
+[node name="Erase" type="Button" parent="PanelContainer/VBoxContainer/Tools" unique_id=2062195949]
 layout_mode = 2
 text = "Erase [G]"
 
-[node name="Switch Layer" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1933818729]
+[node name="New_Map" type="Button" parent="PanelContainer/VBoxContainer/Tools" unique_id=1574347741]
 layout_mode = 2
-text = "Switch Layer [F]"
+text = "New Map [ctrl-N]"
 
 [node name="Map_Selected" type="Label" parent="PanelContainer/VBoxContainer" unique_id=986476057]
 layout_mode = 2
@@ -94,3 +110,38 @@ layout_mode = 2
 [node name="Example" type="Label" parent="Debug_Log/ScrollContainer/Log_Container" unique_id=1354765387]
 layout_mode = 2
 text = "commands appear here"
+
+[node name="Popup Prompt" type="PanelContainer" parent="." unique_id=2094346234]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -52.0
+offset_top = -20.0
+offset_right = 52.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Popup Prompt" unique_id=57413095]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Popup Prompt/VBoxContainer" unique_id=105312457]
+layout_mode = 2
+text = "Prompt Label"
+
+[node name="Prompt_Response" type="HBoxContainer" parent="Popup Prompt/VBoxContainer" unique_id=1062807758]
+layout_mode = 2
+
+[node name="Yes" type="Button" parent="Popup Prompt/VBoxContainer/Prompt_Response" unique_id=1827058216]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Yes"
+
+[node name="No" type="Button" parent="Popup Prompt/VBoxContainer/Prompt_Response" unique_id=844988462]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "No"
