@@ -15,10 +15,10 @@ func _ready() -> void:
 	InputHandler.camera = $Camera3D
 	InputHandler.mouse_moved.connect(_get_selected_node)
 	InputHandler.map_clicked.connect(_on_map_clicked)
-	if load_map("res://Databases/Test_map.db"):
-		$CanvasLayer/PanelContainer/VBoxContainer/Map_Selected.text = "Map: " + map_path.get_file().get_basename()
-	else:
-		$CanvasLayer/PanelContainer/VBoxContainer/Map_Selected.text = "Map: New Map"
+	var default_tileset := ProjectSettings.globalize_path("res://").path_join("../game/map/tiles.meshlib").simplify_path()
+	load_tileset(default_tileset)
+	editor_gui.refresh_selection()
+	$CanvasLayer/PanelContainer/VBoxContainer/Map_Selected.text = "Map: New Map"
 
 	for i in range(-100,101):
 		for j in range(-100,101):
@@ -71,16 +71,50 @@ func load_tileset(path: String) -> bool:
 
 
 func _on_map_clicked(hit_position: Vector3, hit_normal: Vector3, collider: Node3D) -> void:
+	var layer: String = editor_gui.LAYERS[editor_gui.layer_index]
+	if editor_gui.current_tool == "Draw":
+		var item_id: int = editor_gui.selected_tiles.get(layer, -1)
+		if item_id < 0:
+			return
+		var is_floor_hit := collider == floor_grid or collider == Base_Grid
+		if not is_floor_hit and collider != wall_grid_x and collider != wall_grid_z:
+			return
+		var rotation: int = editor_gui.rotations[layer]
+		if layer == "Floor":
+			if not is_floor_hit:
+				return
+			var cell := _floor_hit_cell(hit_position)
+			var orientations := [0, 16, 10, 22]
+			floor_grid.set_cell_item(cell, item_id, orientations[rotation])
+		else:
+			var grid := wall_grid_x if rotation == 0 else wall_grid_z
+			var position := hit_position + Vector3.UP * 0.001
+			if not is_floor_hit:
+				var hit_grid := collider as GridMap
+				var hit_cell := _wall_hit_cell(hit_grid, hit_position, hit_normal)
+				position = hit_grid.to_global(hit_grid.map_to_local(hit_cell))
+			var cell := grid.local_to_map(grid.to_local(position))
+			grid.set_cell_item(cell, item_id, 16 if rotation == 0 else 0)
+		return
 	if editor_gui.current_tool != "Erase":
 		return
-	var layer: String = editor_gui.LAYERS[editor_gui.layer_index]
-	if layer == "Floor" and collider != floor_grid:
-		return
-	if layer == "Walls" and collider != wall_grid_x and collider != wall_grid_z:
-		return
-	var grid := collider as GridMap
-	var cell := grid.local_to_map(grid.to_local(hit_position - hit_normal * 0.001))
-	grid.set_cell_item(cell, GridMap.INVALID_CELL_ITEM)
+	if layer == "Floor" and (collider == floor_grid or collider == Base_Grid):
+		var cell := _floor_hit_cell(hit_position)
+		if floor_grid.get_cell_item(cell) != GridMap.INVALID_CELL_ITEM:
+			floor_grid.set_cell_item(cell, GridMap.INVALID_CELL_ITEM)
+	elif layer == "Walls" and (collider == wall_grid_x or collider == wall_grid_z):
+		var grid := collider as GridMap
+		var cell := _wall_hit_cell(grid, hit_position, hit_normal)
+		grid.set_cell_item(cell, GridMap.INVALID_CELL_ITEM)
+
+
+func _floor_hit_cell(hit_position: Vector3) -> Vector3i:
+	return floor_grid.local_to_map(floor_grid.to_local(hit_position + Vector3.UP * 0.001))
+
+
+func _wall_hit_cell(grid: GridMap, hit_position: Vector3, hit_normal: Vector3) -> Vector3i:
+	# The collision face can sit just outside the cell that owns the wall.
+	return grid.local_to_map(grid.to_local(hit_position - hit_normal * 0.001))
 
 
 func load_map(path: String) -> bool:
@@ -97,16 +131,33 @@ func load_map(path: String) -> bool:
 	return true
 
 
-func _get_selected_node(hit_position: Vector3, collider: Node3D) -> void:
+func _get_selected_node(hit_position: Vector3, hit_normal: Vector3, collider: Node3D) -> void:
+	floor_outline.hide()
+	wall_outline.hide()
+	var layer: String = editor_gui.LAYERS[editor_gui.layer_index]
+	var erasing: bool = editor_gui.current_tool == "Erase"
 	match collider:
-		floor_grid,Base_Grid:
-			var cell := floor_grid.local_to_map(floor_grid.to_local(hit_position))
-			tile_selection.global_position = floor_grid.to_global(floor_grid.map_to_local(cell))
-			floor_outline.show()
-			wall_outline.hide()
+		floor_grid, Base_Grid:
+			var cell := _floor_hit_cell(hit_position)
+			if erasing and (layer != "Floor" or floor_grid.get_cell_item(cell) == GridMap.INVALID_CELL_ITEM):
+				return
+			if not erasing and layer == "Walls":
+				var rotation: int = editor_gui.rotations["Walls"]
+				var grid := wall_grid_x if rotation == 0 else wall_grid_z
+				var wall_cell := grid.local_to_map(grid.to_local(hit_position + Vector3.UP * 0.001))
+				tile_selection.global_transform = grid.global_transform * Transform3D(
+					grid.get_basis_with_orthogonal_index(16 if rotation == 0 else 0),
+					grid.map_to_local(wall_cell)
+				)
+				wall_outline.show()
+			else:
+				tile_selection.global_transform = Transform3D(Basis.IDENTITY, floor_grid.to_global(floor_grid.map_to_local(cell)))
+				floor_outline.show()
 		wall_grid_x, wall_grid_z:
+			if erasing and layer != "Walls":
+				return
 			var grid := collider as GridMap
-			var cell := grid.local_to_map(grid.to_local(hit_position))
+			var cell := _wall_hit_cell(grid, hit_position, hit_normal)
 			if grid.get_cell_item(cell) == GridMap.INVALID_CELL_ITEM:
 				return
 			tile_selection.global_transform = grid.global_transform * Transform3D(
@@ -114,5 +165,4 @@ func _get_selected_node(hit_position: Vector3, collider: Node3D) -> void:
 				grid.map_to_local(cell)
 			)
 			tile_selection.global_position += InputHandler.camera.global_basis.z * 0.01
-			floor_outline.hide()
 			wall_outline.show()

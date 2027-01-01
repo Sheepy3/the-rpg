@@ -2,7 +2,7 @@ extends Node3D
 var mouse_position: Vector2
 @export var camera:Camera3D
 var _raycast_pending: bool = false
-signal mouse_moved(position: Vector3, collider: Node3D)
+signal mouse_moved(position: Vector3, normal: Vector3, collider: Node3D)
 
 func _unhandled_input(event:InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -22,5 +22,4 @@ func _physics_process(_delta: float) -> void:
 	var target: Vector3 = origin + camera.project_ray_normal(mouse_position) * 1000.0
 	var ray_params := PhysicsRayQueryParameters3D.create(origin, target)
 	var ray_result: Dictionary = camera.get_world_3d().direct_space_state.intersect_ray(ray_params)
-	if ray_result:
-		mouse_moved.emit(ray_result["position"], ray_result["collider"])
+	mouse_moved.emit(ray_result.get("position", Vector3.ZERO), ray_result.get("normal", Vector3.ZERO), ray_result.get("collider"))

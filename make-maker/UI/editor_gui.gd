@@ -5,17 +5,20 @@ signal command_requested(action: StringName)
 const LAYERS: Array[String] = ["Walls", "Floor"]
 var current_tool: String = "Draw"
 var layer_index: int = 0
+var selected_tiles: Dictionary = {}
+var rotations: Dictionary = {"Walls": 0, "Floor": 0}
 
 const BUTTON_ACTIONS: Dictionary[NodePath, StringName] = {
-	^"Load_Tileset": &"Load_Tileset",
-	^"Save_Map": &"Save_Map",
-	^"Load_Map": &"Load_Map",
-	^"New_Map": &"New_Map",
-	^"Cycle_Tile": &"Cycle_Tile",
-	^"Rotate_Tile": &"Rotate_Tile_Forward",
-	^"Draw": &"Draw",
-	^"Erase": &"Erase",
-	^"Switch Layer": &"Switch Layer",
+	^"Load/Load_Tileset": &"Load_Tileset",
+	^"Save/Save_Map": &"Save_Map",
+	^"Save/Save_As": &"Save_As",
+	^"Load/Load_Map": &"Load_Map",
+	^"Tools/New_Map": &"New_Map",
+	^"Controls/Cycle_Tile": &"Cycle_Tile",
+	^"Controls/Rotate_Tile": &"Rotate_Tile_Forward",
+	^"Tools/Draw": &"Draw",
+	^"Tools/Erase": &"Erase",
+	^"Controls/Switch Layer": &"Switch Layer",
 }
 
 @onready var buttons: VBoxContainer = $PanelContainer/VBoxContainer
@@ -25,6 +28,8 @@ const BUTTON_ACTIONS: Dictionary[NodePath, StringName] = {
 @onready var map_label: Label = $PanelContainer/VBoxContainer/Map_Selected
 @onready var tool_label: Label = $PanelContainer/VBoxContainer/Tool_Selected
 @onready var mode_label: Label = $PanelContainer/VBoxContainer/Mode_Selected
+@onready var tile_label: Label = $PanelContainer/VBoxContainer/Tile_Selected
+@onready var rotation_label: Label = $PanelContainer/VBoxContainer/Rotation_Selected
 @onready var map: Node3D = get_parent()
 var dialog_action: StringName
 
@@ -50,7 +55,7 @@ func _resize_debug_log() -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	for action: StringName in BUTTON_ACTIONS.values():
-		if event.is_action_pressed(action, false, true):
+		if InputMap.has_action(action) and event.is_action_pressed(action, false, true):
 			get_viewport().set_input_as_handled()
 			_request_command(action)
 			return
@@ -79,10 +84,53 @@ func _request_command(action: StringName) -> void:
 		&"Switch Layer":
 			layer_index = (layer_index + 1) % LAYERS.size()
 			mode_label.text = "Mode: " + LAYERS[layer_index]
+			refresh_selection()
+		&"Cycle_Tile":
+			var tiles := available_tiles()
+			if not tiles.is_empty():
+				var index := tiles.find(selected_tiles.get(LAYERS[layer_index], -1))
+				selected_tiles[LAYERS[layer_index]] = tiles[(index + 1) % tiles.size()]
+			refresh_selection()
+		&"Rotate_Tile_Forward", &"Rotate_Tile_Backward":
+			var layer := LAYERS[layer_index]
+			var count := 2 if layer == "Walls" else 4
+			var direction := 1 if action == &"Rotate_Tile_Forward" else -1
+			rotations[layer] = posmod(rotations[layer] + direction, count)
+			refresh_selection()
 	var new_log:Label = Label.new()
 	new_log.text = "%s requested" % String(action).replace("_", " ")
 	%Log_Container.add_child(new_log)
 	command_requested.emit(action)
+
+
+func available_tiles() -> Array[int]:
+	var result: Array[int] = []
+	var library: MeshLibrary = map.floor_grid.mesh_library
+	if library == null:
+		return result
+	var layer := LAYERS[layer_index].to_lower()
+	for id: int in library.get_item_list():
+		var category := library.get_item_category(id).to_lower()
+		var mesh := library.get_item_mesh(id)
+		if (category == layer or category.begins_with(layer + "/")) and mesh != null and mesh.get_surface_count() > 0:
+			result.append(id)
+	return result
+
+
+func refresh_selection() -> void:
+	var layer := LAYERS[layer_index]
+	var tiles := available_tiles()
+	if not tiles.has(selected_tiles.get(layer, -1)):
+		selected_tiles[layer] = tiles[0] if not tiles.is_empty() else -1
+	var id: int = selected_tiles[layer]
+	if id < 0:
+		tile_label.text = "Selected Tile: None"
+	else:
+		tile_label.text = "Selected Tile: ID%d %s" % [id, map.floor_grid.mesh_library.get_item_name(id)]
+	if layer == "Walls":
+		rotation_label.text = "Rotation: " + ("X+" if rotations[layer] == 0 else "Z+")
+	else:
+		rotation_label.text = "Rotation: %d°" % (rotations[layer] * 90)
 
 
 func _file_selected(path: String) -> void:
@@ -91,6 +139,8 @@ func _file_selected(path: String) -> void:
 	elif dialog_action == &"Load_Tileset":
 		var new_log := Label.new()
 		if map.load_tileset(path):
+			selected_tiles.clear()
+			refresh_selection()
 			new_log.text = "Loaded tileset: " + path.get_file()
 		else:
 			new_log.text = "Could not load tileset: " + path.get_file()
