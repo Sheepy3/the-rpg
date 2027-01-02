@@ -8,10 +8,6 @@
 offset_right = 160.0
 offset_bottom = 66.0
 
-[node name="Spawn_Entity_Button" type="Button" parent="VBoxContainer" unique_id=596638191 groups=["Test_buttons"]]
-layout_mode = 2
-text = "Spawn Entity"
-
 [node name="Move_Player_Button" type="Button" parent="VBoxContainer" unique_id=587417166 groups=["Test_buttons"]]
 layout_mode = 2
 text = "Move Player to (0,0)"
