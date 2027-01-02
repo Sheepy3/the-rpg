@@ -19,6 +19,7 @@ func _ready() -> void:
 		wall_grid.set_cell_item(tile.cell, tile.item_id, tile.orientation)
 
 func Add_spawned_entity(Entity:Resource) -> void:
+	print("I run")
 	var The_entity:Node = Entity.visual.instantiate()
 	add_child(The_entity)
 	The_entity.global_position = floor_grid.to_global(floor_grid.map_to_local(Entity.position))

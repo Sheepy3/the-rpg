@@ -6,7 +6,7 @@ var Entity_list:Dictionary = {}
 var Human:Resource = load("res://entities/Human.tres")
 
 func _ready() -> void:
-	get_tree().get_first_node_in_group("Test_buttons").pressed.connect(spaw_entity)
+	get_parent().find_child("Spawn_Entity_Button",true,false).pressed.connect(spaw_entity)
 
 func spaw_entity() -> void:
 	var New_entity:Resource = Human.duplicate(true)
