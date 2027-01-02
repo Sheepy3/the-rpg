@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://crel5gk3tiki1"]
+
+[ext_resource type="PackedScene" uid="uid://cpsc8k8hdbqcj" path="res://GUI/lobby/lobby.tscn" id="1_3w8el"]
+
+[node name="GUI" type="CanvasLayer" unique_id=660048038]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1177189754]
+offset_right = 160.0
+offset_bottom = 66.0
+
+[node name="Move_Player_Button" type="Button" parent="VBoxContainer" unique_id=587417166 groups=["Test_buttons"]]
+layout_mode = 2
+text = "Move Player to (0,0)"
+
+[node name="Lobby" parent="." unique_id=1915226933 instance=ExtResource("1_3w8el")]

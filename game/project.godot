@@ -21,6 +21,7 @@ SqController="*uid://dh2kyx1poq2f2"
 InputHandler="*uid://buy1nicn1tklw"
 EntityManager="*uid://x321s1ciopvc"
 NetworkingController="*uid://b56gp5eulg11"
+EventManager="*uid://l5p8ig2adcd8"
 
 [debug]
 

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Living_Entity" format=3 uid="uid://dk46jb5xpysth"]
+
+[ext_resource type="Script" uid="uid://cfeux2rubeocf" path="res://Datatypes/entities/Living_entity.gd" id="1_r3m24"]
+[ext_resource type="PackedScene" uid="uid://cauovjhgtcpcx" path="res://Visual/human/HumanVisual.tscn" id="2_j5o0h"]
+
+[resource]
+script = ExtResource("1_r3m24")
+visual = ExtResource("2_j5o0h")
+metadata/_custom_type_script = "uid://cfeux2rubeocf"

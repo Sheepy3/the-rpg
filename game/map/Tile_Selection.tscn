@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b4ecftfho8gwy"]
 
-[ext_resource type="Shader" uid="uid://bjitcuqjo5a7r" path="res://Dotted_Outline.gdshader" id="1_2l2k1"]
+[ext_resource type="Shader" uid="uid://bjitcuqjo5a7r" path="res://Visual/Shaders/Dotted_Outline.gdshader" id="1_2l2k1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4xfs8"]
 render_priority = 0
