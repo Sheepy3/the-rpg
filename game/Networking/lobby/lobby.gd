@@ -201,6 +201,7 @@ func _color_pick_failed() -> void:
 func _on_start_button_pressed() -> void:
 	if multiplayer.is_server() and not start_button.disabled:
 		start_requested.emit()
+		run_test_map.rpc()
 
 
 func _on_host_left() -> void:
@@ -230,3 +231,12 @@ func _leave_lobby(message: String) -> void:
 	status.text = message
 	_on_room_text_changed(room.text)
 	_render_players()
+
+@rpc("authority","call_local")
+func run_test_map() -> void:
+	self.hide()
+	get_parent().show()
+	get_parent().find_child("UI",true,false).show()
+	if multiplayer.is_server():
+		get_parent().find_child("Spawn_Entity_Button",true,false).show()
+		for i:int in multiplayer.get_peers().size()+1: EntityManager.spawn_entity()

@@ -11,21 +11,6 @@ func _ready() -> void:
 	}
 	Mastertable.create_table("Entities",entity_table)
 
-func Create_unique_ID() -> String: 
-	var hex_values:Array = [0,1,2,3,4,5,6,7,8,9,"a","b","c","d","e","f"]
-	var random_hex_string:String
-	for i:int in range(0,36):
-		if i == 8 or i == 13 or i == 18 or i == 23:
-			random_hex_string += "-"
-		elif i == 14:
-			random_hex_string +=str(hex_values[4])
-		elif i == 19:
-			random_hex_string +=str(hex_values[randi_range(8,11)])
-		else:
-			random_hex_string +=str(hex_values[randi_range(0,15)])
-	return random_hex_string
-
-
 func Create_map_table() -> void:
 	var Test_map:SQLite = SQLite.new()
 	Test_map.path = "res://Databases/Test_map.db"

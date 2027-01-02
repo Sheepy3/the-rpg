@@ -6,12 +6,12 @@ var Entity_list:Dictionary = {}
 var Human:Resource = load("res://entities/Human.tres")
 
 func _ready() -> void:
-	get_tree().get_first_node_in_group("Test_buttons").pressed.connect(spaw_entity)
+	get_parent().find_child("Spawn_Entity_Button",true,false).pressed.connect(spawn_entity)
 
-func spaw_entity() -> void:
+func spawn_entity() -> void:
 	var New_entity:Resource = Human.duplicate(true)
 	New_entity.display_name = "Dracula"
-	New_entity.id = SqController.Create_unique_ID()
+	New_entity.id = NetworkingController.Create_unique_ID()
 	var Query_Engine:SQLite = SQLite.new()
 	Query_Engine.path = "res://Databases/Test_map.db"
 	Query_Engine.open_db()

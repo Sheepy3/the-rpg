@@ -27,6 +27,7 @@ func Add_spawned_entity(Entity:Resource) -> void:
 	var The_entity:Node = Entity.visual.instantiate()
 	add_child(The_entity)
 	The_entity.global_position = floor_grid.to_global(floor_grid.map_to_local(Entity.position))
+	Sync_spawned_entites.rpc(NetworkingController.Pack_Resource_data(Entity))
 
 func _get_selected_node(hit_position: Vector3, hit_normal: Vector3, collider: Node3D) -> void:
 	floor_outline.hide()
@@ -48,3 +49,18 @@ func _get_selected_node(hit_position: Vector3, hit_normal: Vector3, collider: No
 			)
 			tile_selection.global_position += InputHandler.camera.global_basis.z * 0.01
 			wall_outline.show()
+
+@rpc("authority","call_remote")
+func Sync_spawned_entites(Passed_server_data:Dictionary) -> void:
+	var ent_resource:Resource = Living_Entity.new()
+	for keys:String in Passed_server_data.keys():
+		if keys in ent_resource:
+			if Passed_server_data[keys] == null:
+				pass
+			elif keys == "visual":
+				ent_resource[keys] = load(Passed_server_data[keys])
+			else:
+				ent_resource[keys] = Passed_server_data[keys]
+	var entity:Node3D =  ent_resource.visual.instantiate()
+	add_child(entity)
+	entity.global_position = floor_grid.to_global(floor_grid.map_to_local(ent_resource.position))

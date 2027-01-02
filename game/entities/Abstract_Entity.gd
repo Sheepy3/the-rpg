@@ -6,4 +6,4 @@ extends Resource
 @export var visual: PackedScene
 
 @export var position: Vector3i
-@export var health_components: Array
+@export var health_components: Dictionary

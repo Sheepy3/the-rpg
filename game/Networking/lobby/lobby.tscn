@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cpsc8k8hdbqcj"]
 
-[ext_resource type="Script" path="res://Networking/lobby/lobby.gd" id="1_lobby"]
-[ext_resource type="Script" path="res://Networking/multiplayer_client.gd" id="2_client"]
+[ext_resource type="Script" uid="uid://b368x5f2llwt0" path="res://Networking/lobby/lobby.gd" id="1_lobby"]
+[ext_resource type="Script" uid="uid://cws7jorypdutt" path="res://Networking/multiplayer_client.gd" id="2_client"]
 
 [node name="Lobby" type="Control" unique_id=1915226933]
 layout_mode = 3
