@@ -6,14 +6,16 @@ var Entity_list:Dictionary = {}
 var Map_by_Controller:Dictionary = {}
 var Entity_Visual:Dictionary = {}
 
-var Human:Resource = load("res://entities/Human.tres")
+var Human:Resource = load("res://Resources/Entities/Human.tres")
 
 func _ready() -> void:
+	##todo: reconsider.
 	get_parent().find_child("Spawn_Entity_Button",true,false).pressed.connect(spawn_player)
 	get_parent().find_child("Move_Player_Button",true,false).pressed.connect(move_player)
 
-func spawn_player(id:int) -> void:
+func spawn_player(id:int = randi_range(0,100000000000)) -> void:
 	#hardcoded to spawn a player entity right now
+	print("hi!")
 	var New_entity:Resource = Human.duplicate(true)
 	New_entity.display_name = "Dracula"
 	New_entity.id = NetworkingController.Create_unique_ID()

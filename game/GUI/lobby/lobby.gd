@@ -235,11 +235,12 @@ func _leave_lobby(message: String) -> void:
 @rpc("authority","call_local")
 func run_test_map() -> void:
 	self.hide()
-	get_parent().show()
-	get_parent().find_child("UI",true,false).show()
+	var map_node:Node = get_parent().get_parent()
+	map_node.show()
+	map_node.find_child("GUI",true,false).show()
 	if multiplayer.is_server():
-		get_parent().find_child("Spawn_Entity_Button",true,false).show()
-		get_parent().find_child("Move_Player_Button",true,false).show()
+		map_node.find_child("Spawn_Entity_Button",true,false).show()
+		map_node.find_child("Move_Player_Button",true,false).show()
 		
 		EntityManager.spawn_player(1)
 		for i:int in multiplayer.get_peers():

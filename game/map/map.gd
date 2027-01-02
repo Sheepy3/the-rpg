@@ -29,7 +29,7 @@ func Add_spawned_entity(Entity:Abstract_Entity) -> void:
 	add_child(The_entity)
 	_Move_Entity(The_entity,Entity.position)
 	EntityManager.Entity_Visual[Entity.id] = The_entity
-	Sync_spawned_entites.rpc(NetworkingController.Pack_Resource_data(Entity))
+	Sync_spawned_entity.rpc(NetworkingController.Pack_Resource_data(Entity))
 
 func _Move_Entity(Entity:Node3D, Position:Vector3i) -> void:
 	Entity.global_position = floor_grid.to_global(floor_grid.map_to_local(Position))
@@ -64,7 +64,7 @@ func _get_selected_node(hit_position: Vector3, hit_normal: Vector3, collider: No
 			wall_outline.show()
 
 @rpc("authority","call_remote")
-func Sync_spawned_entites(Passed_server_data:Dictionary) -> void:
+func Sync_spawned_entity(Passed_server_data:Dictionary) -> void:
 	var ent_resource:Resource = Living_Entity.new()
 	for keys:String in Passed_server_data.keys():
 		if keys in ent_resource:
