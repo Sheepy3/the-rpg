@@ -13,6 +13,10 @@ const PLAYER_COLORS := {
 }
 const PLAYER_COLOR_ORDER := ["Red", "Yellow", "Orange", "Green", "Blue", "Purple"]
 
+var _room_code := ""
+var _joining := false
+var _players: Dictionary[int, int] = {}
+
 @onready var client: MultiplayerClient = $Client
 @onready var connection_timeout: Timer = $ConnectionTimeout
 @onready var address: LineEdit = %Address
@@ -23,11 +27,6 @@ const PLAYER_COLOR_ORDER := ["Red", "Yellow", "Orange", "Green", "Blue", "Purple
 @onready var color_select: OptionButton = %ColorSelect
 @onready var player_list: VBoxContainer = %PlayerList
 @onready var status: Label = %Status
-
-var _room_code := ""
-var _joining := false
-var _players: Dictionary[int, int] = {}
-
 
 func _ready() -> void:
 	client.connected.connect(_on_client_connected)

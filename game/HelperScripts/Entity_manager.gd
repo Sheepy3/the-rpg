@@ -1,10 +1,10 @@
 extends Node
 
-signal Entity_spawned(entity:Resource)
+signal entity_spawned(entity:Resource)
 
-var Entity_list:Dictionary = {}
-var Map_by_Controller:Dictionary = {}
-var Entity_Visual:Dictionary = {}
+var entity_list:Dictionary = {}
+var map_by_controller:Dictionary = {}
+var entity_visuals:Dictionary = {}
 
 var Human:Resource = load("res://Resources/Entities/Human.tres")
 
@@ -14,25 +14,24 @@ func _ready() -> void:
 
 func spawn_player(id:int = randi_range(0,100000000000)) -> void:
 	#hardcoded to spawn a player entity right now
-	print("hi!")
-	var New_entity:Resource = Human.duplicate(true)
-	New_entity.display_name = "Dracula"
-	New_entity.id = NetworkingController.Create_unique_ID()
-	var Query_Engine:SQLite = SQLite.new()
-	Query_Engine.path = "res://Databases/Test_map.db"
-	Query_Engine.open_db()
-	Query_Engine.query("SELECT x, y, z FROM Floor ORDER BY RANDOM() LIMIT 1;")
-	var results:Dictionary = Query_Engine.query_result[0]
-	New_entity.position = Vector3i(results["x"],results["y"],results["z"])
-	Entity_spawned.emit(New_entity)
-	
-	Entity_list[New_entity.id] = New_entity
-	Map_by_Controller[id] = New_entity.id
-	
-	Query_Engine.close_db()
+	var new_entity:Resource = Human.duplicate(true)
+	new_entity.display_name = "Dracula"
+	new_entity.id = NetworkingController.create_unique_id()
+	var query_engine:SQLite = SQLite.new()
+	query_engine.path = "res://Databases/Test_map.db"
+	query_engine.open_db()
+	query_engine.query("SELECT x, y, z FROM Floor ORDER BY RANDOM() LIMIT 1;")
+	var results:Dictionary = query_engine.query_result[0]
+	new_entity.position = Vector3i(results["x"],results["y"],results["z"])
+	entity_spawned.emit(new_entity)
+
+	entity_list[new_entity.id] = new_entity
+	map_by_controller[id] = new_entity.id
+
+	query_engine.close_db()
 
 func move_player() -> void:
-	var player_entity:Living_Entity = Entity_list[Map_by_Controller[1]]
+	var player_entity:LivingEntity = entity_list[map_by_controller[1]]
 	var event_data:Dictionary
 	event_data["position"] = Vector3i(0,0,0)
 	event_data["entity_id"] = player_entity.id

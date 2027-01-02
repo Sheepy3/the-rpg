@@ -52,14 +52,12 @@ func _new_ice_candidate(mid_name: String, index_name: int, sdp_name: String, id:
 func _offer_created(type: String, data: String, id: int) -> void:
 	if not rtc_mp.has_peer(id):
 		return
-	print("created", type)
 	rtc_mp.get_peer(id).connection.set_local_description(type, data)
 	if type == "offer": send_offer(id, data)
 	else: send_answer(id, data)
 
 
 func _connected(id: int, use_mesh: bool) -> void:
-	print("Connected %d, mesh: %s" % [id, use_mesh])
 	if use_mesh:
 		rtc_mp.create_mesh(id)
 	elif id == 1:
@@ -78,13 +76,11 @@ func _lobby_sealed() -> void:
 
 
 func _disconnected() -> void:
-	print("Disconnected: %d: %s" % [code, reason])
 	if not sealed:
 		stop() #Unexpected
 
 
 func _peer_connected(id: int) -> void:
-	print("Peer connected: %d" % id)
 	_create_peer(id)
 
 
@@ -94,13 +90,11 @@ func _peer_disconnected(id: int) -> void:
 
 
 func _offer_received(id: int, offer: String) -> void:
-	print("Got offer: %d" % id)
 	if rtc_mp.has_peer(id):
 		rtc_mp.get_peer(id).connection.set_remote_description("offer", offer)
 
 
 func _answer_received(id: int, answer: String) -> void:
-	print("Got answer: %d" % id)
 	if rtc_mp.has_peer(id):
 		rtc_mp.get_peer(id).connection.set_remote_description("answer", answer)
 

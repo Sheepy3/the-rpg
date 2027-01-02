@@ -1,5 +1,15 @@
 extends Node
 
+signal lobby_joined(lobby: String)
+signal connected(id: int, use_mesh: bool)
+signal disconnected()
+signal peer_connected(id: int)
+signal peer_disconnected(id: int)
+signal offer_received(id: int, offer: String)
+signal answer_received(id: int, answer: String)
+signal candidate_received(id: int, mid: String, index: int, sdp: String)
+signal lobby_sealed()
+
 enum Message {
 	JOIN,
 	ID,
@@ -19,17 +29,6 @@ var ws := WebSocketPeer.new()
 var code := 1000
 var reason := "Unknown"
 var old_state := WebSocketPeer.STATE_CLOSED
-
-signal lobby_joined(lobby: String)
-signal connected(id: int, use_mesh: bool)
-signal disconnected()
-signal peer_connected(id: int)
-signal peer_disconnected(id: int)
-signal offer_received(id: int, offer: String)
-signal answer_received(id: int, answer: String)
-signal candidate_received(id: int, mid: String, index: int, sdp: String)
-signal lobby_sealed()
-
 
 func connect_to_url(url: String) -> Error:
 	close()
@@ -54,7 +53,7 @@ func _process(_delta: float) -> void:
 		join_lobby(lobby)
 	while state == WebSocketPeer.STATE_OPEN and ws.get_available_packet_count():
 		if not _parse_msg():
-			print("Error parsing message from server.")
+			pass
 	if state != old_state and state == WebSocketPeer.STATE_CLOSED:
 		code = ws.get_close_code()
 		reason = ws.get_close_reason()

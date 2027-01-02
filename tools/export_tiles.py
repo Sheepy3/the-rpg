@@ -110,16 +110,6 @@ def render_scene(tiles):
     for tile in tiles:
         stem = tile["stem"]
         lines.append(f'[ext_resource type="PackedScene" path="res://map/tiles/{stem}.glb" id="tile_{stem}"]')
-    has_grass = any(tile["name"] == "Grass" for tile in tiles)
-    if has_grass:
-        lines += [
-            '[ext_resource type="Shader" path="res://Visual/Shaders/OutlineShader.gdshader" id="outline_shader"]',
-            '',
-            '[sub_resource type="ShaderMaterial" id="GrassOutline"]',
-            'shader = ExtResource("outline_shader")',
-            'shader_parameter/color = Color(1, 0, 0, 1)',
-            'shader_parameter/size = 1.05',
-        ]
     lines += [
         '',
         '[sub_resource type="ArrayMesh" id="EmptyMesh"]',
@@ -153,12 +143,6 @@ def render_scene(tiles):
                 ]
             else:
                 lines += [f'[node name="{instance}" parent="{group}" instance=ExtResource("tile_{stem}")]', '']
-                if name == "Grass":
-                    lines += [
-                        f'[node name="{name}" parent="{group}/{instance}" index="0"]',
-                        'material_overlay = SubResource("GrassOutline")',
-                        '',
-                    ]
             body_y, shape_y, shape_z = ("-0.05", "0.05", "0") if category == "Floor" else ("1", "0", "-0.002")
             index = ' index="0"' if stem else ''
             lines += [

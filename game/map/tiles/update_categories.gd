@@ -23,7 +23,9 @@ static func rebuild_library() -> Error:
 		push_error("The base grid requires Empty:0 in " + ID_REGISTRY)
 		return ERR_INVALID_DATA
 
-	var source := ResourceLoader.load(SOURCE_SCENE, "PackedScene", ResourceLoader.CACHE_MODE_IGNORE) as PackedScene
+	var source := ResourceLoader.load(
+		SOURCE_SCENE, "PackedScene", ResourceLoader.CACHE_MODE_IGNORE
+	) as PackedScene
 	if source == null:
 		push_error("Could not load " + SOURCE_SCENE)
 		return ERR_CANT_OPEN
@@ -44,9 +46,7 @@ static func rebuild_library() -> Error:
 	result = _save_library(library)
 	if result != OK:
 		push_error("Could not replace %s: %s" % [MESH_LIBRARY, error_string(result)])
-		return result
-	print("Rebuilt %s with %d tiles from %s." % [MESH_LIBRARY, library.get_item_count(), ID_REGISTRY])
-	return OK
+	return result
 
 
 static func _read_ids() -> Dictionary[String, int]:
@@ -87,7 +87,9 @@ static func _read_ids() -> Dictionary[String, int]:
 	return ids
 
 
-static func _populate_library(root: Node3D, ids: Dictionary[String, int], library: MeshLibrary) -> Error:
+static func _populate_library(
+	root: Node3D, ids: Dictionary[String, int], library: MeshLibrary
+) -> Error:
 	var seen: Dictionary[String, bool] = {}
 	for category: Node in root.get_children():
 		for tile: MeshInstance3D in category.find_children("*", "MeshInstance3D", true, false):
@@ -105,12 +107,17 @@ static func _populate_library(root: Node3D, ids: Dictionary[String, int], librar
 			_add_tile(library, ids[tile_name], tile, root, String(category.name))
 	for tile_name: String in ids:
 		if not seen.has(tile_name):
-			push_error("No mesh named %s in %s. Check its name or reserve its ID if it was retired." % [tile_name, SOURCE_SCENE])
+			push_error(
+				"No mesh named %s in %s. Check its name or reserve its ID if it was retired."
+				% [tile_name, SOURCE_SCENE]
+			)
 			return ERR_INVALID_DATA
 	return OK
 
 
-static func _add_tile(library: MeshLibrary, id: int, tile: MeshInstance3D, root: Node3D, category: String) -> void:
+static func _add_tile(
+	library: MeshLibrary, id: int, tile: MeshInstance3D, root: Node3D, category: String
+) -> void:
 	# The mesh and collider transforms are relative to the tile scene's origin.
 	var mesh_transform := _transform_in_scene(tile, root)
 	var mesh := tile.mesh.duplicate() as Mesh

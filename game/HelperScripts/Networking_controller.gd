@@ -1,6 +1,6 @@
 extends Node
 
-func Create_unique_ID() -> String: 
+func create_unique_id() -> String:
 	var hex_values:Array = [0,1,2,3,4,5,6,7,8,9,"a","b","c","d","e","f"]
 	var random_hex_string:String
 	for i:int in range(0,36):
@@ -14,18 +14,18 @@ func Create_unique_ID() -> String:
 			random_hex_string +=str(hex_values[randi_range(0,15)])
 	return random_hex_string
 
-func Pack_Resource_data(Gift:Resource) -> Dictionary:
-	var Wrapped_gift:Dictionary
-	for indexes:Dictionary in Gift.get_property_list():
+func pack_resource_data(gift:Resource) -> Dictionary:
+	var wrapped_gift:Dictionary
+	for indexes:Dictionary in gift.get_property_list():
 		if indexes["usage"] == 4102:
-			Wrapped_gift["Resource_type"] = Gift.get_script().get_global_name().split("&")[0]
-			if Gift.get(indexes["name"]) is PackedScene:
-				Wrapped_gift[indexes["name"]] = Gift.get(indexes["name"]).resource_path
-			elif typeof(Gift.get(indexes["name"])) == TYPE_ARRAY:
+			wrapped_gift["Resource_type"] = gift.get_script().get_global_name().split("&")[0]
+			if gift.get(indexes["name"]) is PackedScene:
+				wrapped_gift[indexes["name"]] = gift.get(indexes["name"]).resource_path
+			elif typeof(gift.get(indexes["name"])) == TYPE_ARRAY:
 				var recursive_dictionary:Dictionary
-				for entries:Resource in Gift.get(indexes["name"]):
-					recursive_dictionary[Create_unique_ID()] = Pack_Resource_data(entries)
-				Wrapped_gift[indexes["name"]] = recursive_dictionary
+				for entries:Resource in gift.get(indexes["name"]):
+					recursive_dictionary[create_unique_id()] = pack_resource_data(entries)
+				wrapped_gift[indexes["name"]] = recursive_dictionary
 			else:
-				Wrapped_gift[indexes["name"]] = Gift.get(indexes["name"])
-	return Wrapped_gift
+				wrapped_gift[indexes["name"]] = gift.get(indexes["name"])
+	return wrapped_gift
