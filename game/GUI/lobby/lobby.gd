@@ -238,10 +238,7 @@ func run_test_map() -> void:
 	map_node.show()
 	map_node.find_child("GUI",true,false).show()
 	if multiplayer.is_server():
-		map_node.find_child("Spawn_Entity_Button",true,false).show()
 		map_node.find_child("Move_Player_Button",true,false).show()
-
 		EntityManager.spawn_player(1)
 		for i:int in multiplayer.get_peers():
 			EntityManager.spawn_player(i)
-		#for i:int in multiplayer.get_peers().size()+1: EntityManager.spawn_entity()

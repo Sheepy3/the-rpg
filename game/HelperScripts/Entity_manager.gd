@@ -10,7 +10,6 @@ var Human:Resource = load("res://Resources/Entities/Human.tres")
 
 func _ready() -> void:
 	##todo: reconsider.
-	get_parent().find_child("Spawn_Entity_Button",true,false).pressed.connect(spawn_player)
 	get_parent().find_child("Move_Player_Button",true,false).pressed.connect(move_player)
 
 func spawn_player(id:int = randi_range(0,100000000000)) -> void:
