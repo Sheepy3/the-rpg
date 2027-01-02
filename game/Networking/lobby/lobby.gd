@@ -237,4 +237,5 @@ func run_test_map() -> void:
 	self.hide()
 	get_parent().show()
 	get_parent().find_child("UI",true,false).show()
-	get_parent().find_child("Spawn_Entity_Button",true,false).show()
+	if multiplayer.is_server():
+		get_parent().find_child("Spawn_Entity_Button",true,false).show()

@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 SqController="*uid://dh2kyx1poq2f2"
 EntityManager="*uid://x321s1ciopvc"
 InputHandler="*uid://buy1nicn1tklw"
+NetworkingController="*uid://b56gp5eulg11"
 
 [debug]
 
