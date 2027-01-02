@@ -1,61 +1,105 @@
 [gd_scene format=3 uid="uid://d2ivo7fvos4pp"]
 
-[ext_resource type="PackedScene" uid="uid://dmkpfpocl5wlm" path="res://map/tiles/Grass.glb" id="1_ti7uj"]
-[ext_resource type="PackedScene" uid="uid://cut8dh3r03wo5" path="res://map/tiles/Dirt_Wall.glb" id="2_ti7uj"]
-[ext_resource type="Shader" uid="uid://c6083q70fycjb" path="res://Visual/Shaders/OutlineShader.gdshader" id="2_xjr3w"]
+[ext_resource type="Shader" uid="uid://c6083q70fycjb" path="res://Visual/Shaders/OutlineShader.gdshader" id="outline_shader"]
+[ext_resource type="PackedScene" uid="uid://cut8dh3r03wo5" path="res://map/tiles/Dirt_Wall.glb" id="tile_Dirt_Wall"]
+[ext_resource type="PackedScene" uid="uid://dmkpfpocl5wlm" path="res://map/tiles/Grass.glb" id="tile_Grass"]
+[ext_resource type="PackedScene" uid="uid://cf0l4kho81vsi" path="res://map/tiles/Sand.glb" id="tile_Sand"]
+[ext_resource type="PackedScene" uid="uid://c6vm4piyhvy7j" path="res://map/tiles/StoneWall.glb" id="tile_StoneWall"]
+[ext_resource type="PackedScene" uid="uid://0vphtsi16oqy" path="res://map/tiles/WoodFloor.glb" id="tile_WoodFloor"]
+[ext_resource type="PackedScene" uid="uid://cwi3uk6veh1qi" path="res://map/tiles/WoodWall.glb" id="tile_WoodWall"]
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_xjr3w"]
+[sub_resource type="ArrayMesh" id="EmptyMesh"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_l804v"]
+[sub_resource type="BoxShape3D" id="FloorBox"]
 size = Vector3(2, 0.005, 2)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_hxvxb"]
+[sub_resource type="ShaderMaterial" id="GrassOutline"]
 render_priority = 0
-shader = ExtResource("2_xjr3w")
+shader = ExtResource("outline_shader")
 shader_parameter/color = Color(1, 0, 0, 1)
 shader_parameter/size = 1.05
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_7pi8u"]
+[sub_resource type="BoxShape3D" id="WallBox"]
 size = Vector3(2, 4, 0.005)
 
-[node name="Node3D" type="Node3D" unique_id=294775022]
+[node name="Node3D" type="Node3D" unique_id=839493955]
 
-[node name="Floor" type="Node3D" parent="." unique_id=1215557812]
+[node name="Floor" type="Node3D" parent="." unique_id=2121234062]
 
-[node name="Empty" type="Node3D" parent="Floor" unique_id=653101037]
+[node name="Empty" type="Node3D" parent="Floor" unique_id=1827015948]
 
-[node name="Empty" type="MeshInstance3D" parent="Floor/Empty" unique_id=828559668]
-mesh = SubResource("ArrayMesh_xjr3w")
+[node name="Empty" type="MeshInstance3D" parent="Floor/Empty" unique_id=2128053350]
+mesh = SubResource("EmptyMesh")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Floor/Empty/Empty" unique_id=1975037551]
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor/Empty/Empty" unique_id=732838462]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/Empty/Empty/StaticBody3D" unique_id=1930337571]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/Empty/Empty/StaticBody3D" unique_id=424380037]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
-shape = SubResource("BoxShape3D_l804v")
+shape = SubResource("FloorBox")
 
-[node name="Grass" parent="Floor" unique_id=1258204235 instance=ExtResource("1_ti7uj")]
+[node name="Grass" parent="Floor" unique_id=911647493 instance=ExtResource("tile_Grass")]
 
-[node name="Grass" parent="Floor/Grass" index="0" unique_id=6720066]
-material_overlay = SubResource("ShaderMaterial_hxvxb")
+[node name="Grass" parent="Floor/Grass" index="0" unique_id=1141980192]
+material_overlay = SubResource("GrassOutline")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Floor/Grass/Grass" index="0" unique_id=1047091650]
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor/Grass/Grass" index="0" unique_id=190489625]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/Grass/Grass/StaticBody3D" unique_id=253632869]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/Grass/Grass/StaticBody3D" unique_id=277178767]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
-shape = SubResource("BoxShape3D_l804v")
+shape = SubResource("FloorBox")
 
-[node name="Walls" type="Node3D" parent="." unique_id=442509673]
+[node name="Sand" parent="Floor" unique_id=64553796 instance=ExtResource("tile_Sand")]
 
-[node name="Dirt_Wall" parent="Walls" unique_id=439100236 instance=ExtResource("2_ti7uj")]
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor/Sand/Sand" parent_id_path=PackedInt32Array(64553796, 1522347451) index="0" unique_id=929689514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Walls/Dirt_Wall/DirtWall" parent_id_path=PackedInt32Array(439100236, 1558832615) index="0" unique_id=618046821]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/Sand/Sand/StaticBody3D" unique_id=273279637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("FloorBox")
+
+[node name="WoodFloor" parent="Floor" unique_id=1979480924 instance=ExtResource("tile_WoodFloor")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor/WoodFloor/WoodFloor" parent_id_path=PackedInt32Array(1979480924, 680269199) index="0" unique_id=1831445022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/WoodFloor/WoodFloor/StaticBody3D" unique_id=572950434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("FloorBox")
+
+[node name="Walls" type="Node3D" parent="." unique_id=375655380]
+
+[node name="Dirt_Wall" parent="Walls" unique_id=1969290861 instance=ExtResource("tile_Dirt_Wall")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Walls/Dirt_Wall/DirtWall" parent_id_path=PackedInt32Array(1969290861, 469636864) index="0" unique_id=633644148]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Dirt_Wall/DirtWall/StaticBody3D" unique_id=137632493]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Dirt_Wall/DirtWall/StaticBody3D" unique_id=1343719510]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.002)
-shape = SubResource("BoxShape3D_7pi8u")
+shape = SubResource("WallBox")
+
+[node name="StoneWall" parent="Walls" unique_id=300476478 instance=ExtResource("tile_StoneWall")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Walls/StoneWall/StoneWall" parent_id_path=PackedInt32Array(300476478, 1152726168) index="0" unique_id=1924297558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/StoneWall/StoneWall/StaticBody3D" unique_id=1117986683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.002)
+shape = SubResource("WallBox")
+
+[node name="WoodWall" parent="Walls" unique_id=1731463514 instance=ExtResource("tile_WoodWall")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Walls/WoodWall/WoodWall" parent_id_path=PackedInt32Array(1731463514, 2124382399) index="0" unique_id=979488345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/WoodWall/WoodWall/StaticBody3D" unique_id=1407717180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.002)
+shape = SubResource("WallBox")
 
 [editable path="Floor/Grass"]
+[editable path="Floor/Sand"]
+[editable path="Floor/WoodFloor"]
 [editable path="Walls/Dirt_Wall"]
+[editable path="Walls/StoneWall"]
+[editable path="Walls/WoodWall"]

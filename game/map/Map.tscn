@@ -4,6 +4,11 @@
 [ext_resource type="Script" uid="uid://dmn8re8yyjw2p" path="res://map/map.gd" id="1_l804v"]
 [ext_resource type="PackedScene" uid="uid://b4ecftfho8gwy" path="res://map/Tile_Selection.tscn" id="3_7pi8u"]
 
+[sub_resource type="Environment" id="Environment_map"]
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.3
+
 [node name="Map" type="Node3D" unique_id=1026414950]
 script = ExtResource("1_l804v")
 
@@ -23,14 +28,18 @@ cell_size = Vector3(2, 4, 2)
 cell_center_y = false
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1088434867]
-transform = Transform3D(-0.70710677, -0.3715646, 0.6016143, 0, 0.8508111, 0.5254717, -0.70710677, 0.3715646, -0.6016143, 11.094, 10.72, -9.755)
+transform = Transform3D(0.70710677, -0.3715646, 0.6016143, 0, 0.8508111, 0.5254717, -0.70710677, -0.3715646, 0.6016143, 11.094, 10.72, 14.791727)
 projection = 1
 size = 15.0
 far = 35.0
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_map")
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=375169866]
-transform = Transform3D(0.23344547, -0.4832425, 0.84378904, 0, 0.8677655, 0.49697396, -0.9723699, -0.11601632, 0.20257592, 0, 27.7314, 0)
-light_energy = 2.0
+transform = Transform3D(0.66746283, -0.49100626, 0.55982696, 0, 0.75180573, 0.65938467, -0.74464312, -0.44011476, 0.50180238, 0, 27.7314, 0)
+light_energy = 0.85
+light_specular = 0.25
 shadow_enabled = true
 shadow_bias = 0.03
 shadow_normal_bias = 0.4
