@@ -239,4 +239,9 @@ func run_test_map() -> void:
 	get_parent().find_child("UI",true,false).show()
 	if multiplayer.is_server():
 		get_parent().find_child("Spawn_Entity_Button",true,false).show()
-		for i:int in multiplayer.get_peers().size()+1: EntityManager.spawn_entity()
+		get_parent().find_child("Move_Player_Button",true,false).show()
+		
+		EntityManager.spawn_player(1)
+		for i:int in multiplayer.get_peers():
+			EntityManager.spawn_player(i)
+		#for i:int in multiplayer.get_peers().size()+1: EntityManager.spawn_entity()

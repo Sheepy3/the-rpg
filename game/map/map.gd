@@ -10,6 +10,7 @@ extends Node3D
 
 func _ready() -> void:
 	EntityManager.Entity_spawned.connect(Add_spawned_entity)
+	EventManager.Event_Listener_Bus.connect(_Parse_event)
 	InputHandler.camera = $Camera3D
 	InputHandler.mouse_moved.connect(_get_selected_node)
 	var floor_data:Array[MapTile] = SqController.Query_Floor_Data()
@@ -23,11 +24,23 @@ func _ready() -> void:
 			wall_grid_x.set_cell_item(tile.cell, tile.item_id, tile.orientation)
 
 
-func Add_spawned_entity(Entity:Resource) -> void:
+func Add_spawned_entity(Entity:Abstract_Entity) -> void:
 	var The_entity:Node = Entity.visual.instantiate()
 	add_child(The_entity)
-	The_entity.global_position = floor_grid.to_global(floor_grid.map_to_local(Entity.position))
+	_Move_Entity(The_entity,Entity.position)
+	EntityManager.Entity_Visual[Entity.id] = The_entity
 	Sync_spawned_entites.rpc(NetworkingController.Pack_Resource_data(Entity))
+
+func _Move_Entity(Entity:Node3D, Position:Vector3i) -> void:
+	Entity.global_position = floor_grid.to_global(floor_grid.map_to_local(Position))
+
+func _Parse_event(event_type:String, data:Dictionary) -> void:
+	if event_type == "Entity_moved":
+		var id:String = data["entity_id"]
+		var entity_visual:Node3D = EntityManager.Entity_Visual[id]
+		_Move_Entity(entity_visual,data["position"])
+
+
 
 func _get_selected_node(hit_position: Vector3, hit_normal: Vector3, collider: Node3D) -> void:
 	floor_outline.hide()
