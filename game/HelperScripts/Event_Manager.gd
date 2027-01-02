@@ -4,20 +4,21 @@ extends Node
 
 
 
-var Event_Queue:Array = []
-var Event_Data:Array = []
-signal Event_Listener_Bus(event_type:String, data:Dictionary)
+signal event_listener_bus(event_type:String, data:Dictionary)
+
+var event_queue:Array = []
+var event_data:Array = []
 
 func add_event(event_type: String, data:Dictionary) -> void:
-	Event_Queue.append(event_type)
-	Event_Data.append(data)
-	
-	
+	event_queue.append(event_type)
+	event_data.append(data)
+
+
 func _process(_delta: float) -> void:
-	if Event_Queue.size() == 0:
+	if event_queue.size() == 0:
 		return
-	
+
 	# process da queue
-	var Event:String = Event_Queue.pop_front()
-	var Particular_event_data:Dictionary = Event_Data.pop_front()
-	Event_Listener_Bus.emit(Event,Particular_event_data)
+	var event_type:String = event_queue.pop_front()
+	var particular_event_data:Dictionary = event_data.pop_front()
+	event_listener_bus.emit(event_type,particular_event_data)

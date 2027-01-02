@@ -1,0 +1,2 @@
+# Use GDScript Toolkit's built-in naming, declaration-order, and format checks.
+excluded_directories: [".git", ".godot", "addons"]

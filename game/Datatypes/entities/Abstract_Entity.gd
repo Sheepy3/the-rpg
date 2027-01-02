@@ -1,4 +1,4 @@
-class_name Abstract_Entity
+class_name AbstractEntity
 extends Resource
 
 @export var id: StringName

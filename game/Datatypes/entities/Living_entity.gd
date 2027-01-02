@@ -1,5 +1,5 @@
-class_name Living_Entity
-extends Abstract_Entity
+class_name LivingEntity
+extends AbstractEntity
 
 
 @export var movement_speed: int #movement speed measured in rooms. 0 = cannot move
