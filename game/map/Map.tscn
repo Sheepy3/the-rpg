@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://btik1ab5fv226"]
 
-[ext_resource type="MeshLibrary" uid="uid://0yxrc1uh73go" path="res://map/tiles.meshlib" id="1_82ug7"]
+[ext_resource type="MeshLibrary" uid="uid://bww40fl6eyr7j" path="res://map/tiles.meshlib" id="1_82ug7"]
 [ext_resource type="Script" uid="uid://dmn8re8yyjw2p" path="res://map/map.gd" id="1_l804v"]
 [ext_resource type="PackedScene" uid="uid://b4ecftfho8gwy" path="res://map/Tile_Selection.tscn" id="3_7pi8u"]
 [ext_resource type="PackedScene" uid="uid://cpsc8k8hdbqcj" path="res://Networking/lobby/lobby.tscn" id="4_raxr4"]
@@ -14,20 +14,26 @@ mesh_library = ExtResource("1_82ug7")
 cell_center_y = false
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
-[node name="Wall" type="GridMap" parent="." unique_id=517348019]
+[node name="Wall_X" type="GridMap" parent="." unique_id=517348019]
+mesh_library = ExtResource("1_82ug7")
+cell_size = Vector3(2, 4, 2)
+cell_center_y = false
+
+[node name="Wall_Z" type="GridMap" parent="." unique_id=2007220938]
 mesh_library = ExtResource("1_82ug7")
 cell_size = Vector3(2, 4, 2)
 cell_center_y = false
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1088434867]
-transform = Transform3D(-0.70710677, -0.3715646, 0.6016143, 0, 0.8508111, 0.5254717, -0.70710677, 0.3715646, -0.6016143, 11.094, 10.72, -9.755)
+transform = Transform3D(0.70710677, -0.3715646, 0.6016143, 0, 0.8508111, 0.5254717, -0.70710677, -0.3715646, 0.6016143, 11.094, 10.72, 14.791727)
 projection = 1
 size = 15.0
 far = 35.0
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=375169866]
-transform = Transform3D(0.23344547, -0.4832425, 0.84378904, 0, 0.8677655, 0.49697396, -0.9723699, -0.11601632, 0.20257592, 0, 27.7314, 0)
-light_energy = 2.0
+transform = Transform3D(0.6674628, -0.49100626, 0.55982697, 0, 0.7518057, 0.65938467, -0.7446431, -0.44011477, 0.5018024, 0, 27.7314, 0)
+light_energy = 0.85
+light_specular = 0.25
 shadow_enabled = true
 shadow_bias = 0.03
 shadow_normal_bias = 0.4

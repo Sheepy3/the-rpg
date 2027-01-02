@@ -1,0 +1,10 @@
+# Use the mesh node's name as it appears in tiles.tscn.
+# Keep existing IDs for saved maps. Give new tiles unused IDs.
+# To retire a tile, replace its entry with a comment such as "# Reserved: 7".
+Empty:0
+Grass:1
+DirtWall:2
+WoodFloor:3
+Sand:4
+StoneWall:5
+WoodWall:6

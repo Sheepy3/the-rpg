@@ -26,8 +26,9 @@ func Create_map_table() -> void:
 		"x": {"data_type": "int", "primary_key": true, "not_null": true},
 		"y": {"data_type": "int", "primary_key": true, "not_null": true},
 		"z": {"data_type": "int", "primary_key": true, "not_null": true},
+		"axis": {"data_type": "int", "primary_key": true, "not_null": true}, # 0 = x, 1 = Z
 		"tile_ID": {"data_type": "text"},
-		"orientation": {"data_type": "int", "not_null": true},
+		"orientation": {"data_type": "int", "not_null": true}
 	}
 	var Room_Table: Dictionary = {
 		"x": {"data_type": "int", "primary_key": true, "not_null": true},
@@ -49,7 +50,7 @@ func Query_Floor_Data() -> Array[MapTile]:
 	Query_Engine.query("SELECT x, y, z, tile_ID, orientation FROM Floor")
 	for row: Dictionary in Query_Engine.query_result:
 		var cell := Vector3i(row["x"], row["y"], row["z"])
-		tiles.append(MapTile.new(cell, int(row["tile_ID"]), row["orientation"]))
+		tiles.append(MapTile.new(cell, -1, int(row["tile_ID"]), row["orientation"]))
 	Query_Engine.close_db()
 	return tiles
 	
@@ -58,9 +59,9 @@ func Query_Wall_Data() -> Array[MapTile]:
 	var Query_Engine:SQLite = SQLite.new()
 	Query_Engine.path = "res://Databases/Test_map.db"
 	Query_Engine.open_db()
-	Query_Engine.query("SELECT x, y, z, tile_ID, orientation FROM Wall")
+	Query_Engine.query("SELECT x, y, z, axis, tile_ID, orientation FROM Wall")
 	for row: Dictionary in Query_Engine.query_result:
 		var cell := Vector3i(row["x"], row["y"], row["z"])
-		tiles.append(MapTile.new(cell, int(row["tile_ID"]), row["orientation"]))
+		tiles.append(MapTile.new(cell, row["axis"], int(row["tile_ID"]), row["orientation"]))
 	Query_Engine.close_db()
 	return tiles
