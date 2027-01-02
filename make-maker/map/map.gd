@@ -117,6 +117,21 @@ func _wall_hit_cell(grid: GridMap, hit_position: Vector3, hit_normal: Vector3) -
 	return grid.local_to_map(grid.to_local(hit_position - hit_normal * 0.001))
 
 
+func save_map(path: String) -> bool:
+	var floors: Array = []
+	var walls: Array = []
+	for cell: Vector3i in floor_grid.get_used_cells():
+		floors.append([cell.x, cell.y, cell.z, floor_grid.get_cell_item(cell), floor_grid.get_cell_item_orientation(cell)])
+	for axis in 2:
+		var grid := wall_grid_x if axis == 0 else wall_grid_z
+		for cell: Vector3i in grid.get_used_cells():
+			walls.append([cell.x, cell.y, cell.z, axis, grid.get_cell_item(cell), grid.get_cell_item_orientation(cell)])
+	if not SqController.Save_map_data(path, map_path, floors, walls):
+		return false
+	map_path = path
+	return true
+
+
 func load_map(path: String) -> bool:
 	var data: Dictionary = SqController.Load_map_data(path)
 	if data.is_empty():
