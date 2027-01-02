@@ -140,7 +140,7 @@ func _render_players() -> void:
 	room.editable = idle
 	join_button.disabled = not idle
 	leave_button.disabled = idle
-	start_button.disabled = not is_host or _players.size() < 2
+	start_button.disabled = not is_host or _players.size() < 1
 	color_select.disabled = not _players.has(own_id)
 	color_select.select(_players.get(own_id, -1) + 1)
 	for row: Node in player_list.get_children():
