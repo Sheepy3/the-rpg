@@ -54,4 +54,4 @@ func Sync_spawned_entites(Passed_server_data:Dictionary) -> void:
 				ent_resource[keys] = Passed_server_data[keys]
 	var entity:Node3D =  ent_resource.visual.instantiate()
 	add_child(entity)
-	entity.global_position = floor_grid.to_global(floor_grid.map_to_local(entity.position))
+	entity.global_position = floor_grid.to_global(floor_grid.map_to_local(ent_resource.position))
